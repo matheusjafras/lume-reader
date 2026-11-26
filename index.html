@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lume Reader — leitor de livros para Windows</title>
+<meta name="description" content="Baixe o Lume Reader: leitor de livros para Windows com dicionário de português offline, destaques, anotações, leitura em voz alta e catálogos de livros gratuitos.">
+<meta property="og:title" content="Lume Reader — leitor de livros para Windows">
+<meta property="og:description" content="Dicionário de português sem internet, destaques, anotações, leitura em voz alta e milhares de livros gratuitos. Grátis.">
+<meta property="og:image" content="https://matheusjafras.github.io/lume-reader/icone.png">
+<link rel="icon" href="icone.png">
+<style>
+  :root {
+    --fundo: #f6f2ea; --cartao: #fffdf9; --texto: #1f2a33; --suave: #5b6670; --linha: #e6dfd2;
+    --marca: #172733; --destaque: #c98a2b; --botao: #1d6b5c; --botao-hover: #175a4d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --fundo: #12191f; --cartao: #1a232b; --texto: #e9e6df; --suave: #a7b0b8; --linha: #2c3842; --botao: #2a8c78; --botao-hover: #31a08a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fundo); color: var(--texto); font: 17px/1.6 system-ui, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 18px 56px; }
+  header { display: flex; align-items: center; gap: 18px; margin-bottom: 10px; }
+  header img { width: 76px; height: 76px; border-radius: 18px; flex-shrink: 0; }
+  h1 { font: 700 2.1rem/1.15 Georgia, "Times New Roman", serif; margin: 0; }
+  .sub { margin: 4px 0 0; color: var(--suave); }
+  .baixar { margin: 30px 0 8px; background: var(--cartao); border: 1px solid var(--linha); border-radius: 16px; padding: 24px; text-align: center; }
+  .botao { display: inline-block; background: var(--botao); color: #fff; text-decoration: none; font-weight: 700; font-size: 1.15rem; padding: 15px 30px; border-radius: 12px; }
+  .botao:hover, .botao:focus-visible { background: var(--botao-hover); }
+  .info { margin: 12px 0 0; color: var(--suave); font-size: .95rem; }
+  .info a { color: inherit; }
+  h2 { font: 700 1.35rem/1.3 Georgia, "Times New Roman", serif; margin: 38px 0 12px; }
+  ol, ul { padding-left: 1.3em; margin: 0; }
+  li { margin: 6px 0; }
+  .aviso { background: var(--cartao); border-left: 4px solid var(--destaque); border-radius: 8px; padding: 14px 16px; margin: 14px 0 0; }
+  .aviso strong { display: block; margin-bottom: 4px; }
+  footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--linha); color: var(--suave); font-size: .9rem; }
+  footer a { color: inherit; }
+  @media (max-width: 520px) { h1 { font-size: 1.7rem; } header img { width: 60px; height: 60px; } .botao { width: 100%; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icone.png" alt="">
+    <div>
+      <h1>Lume Reader</h1>
+      <p class="sub">Leitor de livros para Windows. Grátis.</p>
+    </div>
+  </header>
+
+  <p>Uma biblioteca que se organiza sozinha, dicionário de português que funciona sem internet (com a origem das palavras), destaques, anotações, leitura em voz alta e milhares de livros gratuitos e legais para baixar.</p>
+
+  <section class="baixar" aria-label="Download">
+    <a id="baixar" class="botao" href="https://github.com/matheusjafras/lume-reader/releases/latest">Baixar para Windows</a>
+    <p class="info" id="info">Windows 10 ou 11 (64 bits) · cerca de 120 MB</p>
+    <p class="info">Prefere não instalar? <a id="portatil" href="https://github.com/matheusjafras/lume-reader/releases/latest">Versão portátil</a>: é só abrir.</p>
+  </section>
+
+  <h2>Como instalar</h2>
+  <ol>
+    <li>Clique em <strong>Baixar para Windows</strong> e abra o arquivo baixado.</li>
+    <li>Se aparecer <strong>"O Windows protegeu o computador"</strong>, clique em <strong>Mais informações</strong> e depois em <strong>Executar assim mesmo</strong>.</li>
+    <li>Siga o instalador. Ele cria um atalho na área de trabalho e não pede senha de administrador.</li>
+  </ol>
+  <div class="aviso">
+    <strong>Por que o Windows mostra esse aviso?</strong>
+    Ele aparece em programas novos que ainda não têm assinatura digital (um certificado pago). Não é vírus. O aviso some quando o programa fica mais conhecido ou passa a ter assinatura.
+  </div>
+
+  <h2>O que ele faz</h2>
+  <ul>
+    <li>Lê <strong>EPUB, PDF e quadrinhos (CBZ e CBR)</strong>.</li>
+    <li>Encontra os livros que você já tem no computador e organiza a biblioteca.</li>
+    <li><strong>Dicionário de português sem internet</strong>: clique numa palavra para ver o significado e a origem.</li>
+    <li>Destaques em cores, notas e marcadores.</li>
+    <li>Leitura em voz alta, frase por frase.</li>
+    <li>Temas (branco, sépia, noite e outros), página por página ou rolagem contínua, e tela cheia só com o livro.</li>
+    <li>Catálogos de livros gratuitos e legais: Project Gutenberg, Wikisource, Standard Ebooks e Open Library.</li>
+    <li>Traz o progresso, os favoritos e os destaques de quem usava o Aquile Reader.</li>
+  </ul>
+
+  <h2>Seus dados</h2>
+  <ul>
+    <li>Tudo fica no seu computador. Não tem conta, cadastro nem coleta de dados.</li>
+    <li>A internet só é usada quando você busca ou baixa livros nos catálogos ou consulta o dicionário online.</li>
+    <li>Livros com DRM (protegidos contra cópia por algumas lojas) não abrem em nenhum leitor além do da loja, e no Lume também não.</li>
+  </ul>
+
+  <h2>Atualizar</h2>
+  <p>Baixe de novo por esta página e instale por cima. Sua biblioteca, seus destaques e a página onde você parou continuam lá.</p>
+
+  <footer>
+    <p>O dicionário vem do Wikcionário (licença CC BY-SA 4.0) e o catálogo de clássicos vem do Project Gutenberg. <a href="https://github.com/matheusjafras/lume-reader/blob/main/LICENCAS-DE-TERCEIROS.txt">Licenças de terceiros</a> · <a href="https://github.com/matheusjafras/lume-reader/releases">Todas as versões</a></p>
+  </footer>
+</main>
+<script>
+  // Aponta os botões para os arquivos da versão mais nova (se a consulta falhar, ficam na página de versões).
+  fetch('https://api.github.com/repos/matheusjafras/lume-reader/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(versao => {
+      const arquivos = versao.assets || [];
+      const instalador = arquivos.find(a => /Setup.*\.exe$/i.test(a.name));
+      const portatil = arquivos.find(a => /Portatil.*\.exe$|Portatil\.exe$/i.test(a.name));
+      if (instalador) {
+        document.getElementById('baixar').href = instalador.browser_download_url;
+        const mb = Math.round(instalador.size / 1048576);
+        document.getElementById('info').textContent = `Versão ${String(versao.tag_name).replace(/^v/, '')} · Windows 10 ou 11 (64 bits) · ${mb} MB`;
+      }
+      if (portatil) document.getElementById('portatil').href = portatil.browser_download_url;
+    })
+    .catch(() => {});
+</script>
+</body>
+</html>
