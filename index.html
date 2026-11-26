@@ -4,58 +4,136 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lume Reader — leitor de livros para Windows</title>
-<meta name="description" content="Baixe o Lume Reader: leitor de livros para Windows com dicionário de português offline, destaques, anotações, leitura em voz alta e catálogos de livros gratuitos.">
+<meta name="description" content="Muito mais que um leitor de EPUB: EPUB, PDF e quadrinhos com dicionário de português offline, destaques que ficam salvos, estatísticas de leitura e milhares de livros grátis. Para Windows, grátis.">
 <meta property="og:title" content="Lume Reader — leitor de livros para Windows">
-<meta property="og:description" content="Dicionário de português sem internet, destaques, anotações, leitura em voz alta e milhares de livros gratuitos. Grátis.">
-<meta property="og:image" content="https://matheusjafras.github.io/lume-reader/icone.png">
+<meta property="og:description" content="EPUB, PDF e quadrinhos. Dicionário sem internet, destaques, notas, estatísticas do seu tempo de leitura e milhares de livros grátis.">
+<meta property="og:image" content="https://matheusjafras.github.io/lume-reader/img/leitura-dicionario.jpg">
 <link rel="icon" href="icone.png">
 <style>
   :root {
     --fundo: #f6f2ea; --cartao: #fffdf9; --texto: #1f2a33; --suave: #5b6670; --linha: #e6dfd2;
-    --marca: #172733; --destaque: #c98a2b; --botao: #1d6b5c; --botao-hover: #175a4d;
+    --marca: #172733; --destaque: #c98a2b; --botao: #1d6b5c; --botao-hover: #175a4d; --icone: #e9efe8;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --fundo: #12191f; --cartao: #1a232b; --texto: #e9e6df; --suave: #a7b0b8; --linha: #2c3842; --botao: #2a8c78; --botao-hover: #31a08a; }
+    :root { --fundo: #12191f; --cartao: #1a232b; --texto: #e9e6df; --suave: #a7b0b8; --linha: #2c3842; --botao: #2a8c78; --botao-hover: #31a08a; --icone: #22323a; }
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--fundo); color: var(--texto); font: 17px/1.6 system-ui, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 40px 18px 56px; }
-  header { display: flex; align-items: center; gap: 18px; margin-bottom: 10px; }
-  header img { width: 76px; height: 76px; border-radius: 18px; flex-shrink: 0; }
-  h1 { font: 700 2.1rem/1.15 Georgia, "Times New Roman", serif; margin: 0; }
-  .sub { margin: 4px 0 0; color: var(--suave); }
-  .baixar { margin: 30px 0 8px; background: var(--cartao); border: 1px solid var(--linha); border-radius: 16px; padding: 24px; text-align: center; }
+  main { max-width: 980px; margin: 0 auto; padding: 36px 16px 56px; }
+  .topo { display: flex; align-items: center; gap: 14px; }
+  .topo img { width: 52px; height: 52px; border-radius: 13px; }
+  .topo span { font: 700 1.35rem Georgia, "Times New Roman", serif; }
+  .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 34px; align-items: center; margin: 30px 0 10px; }
+  h1 { font: 700 2.5rem/1.12 Georgia, "Times New Roman", serif; margin: 0 0 14px; }
+  .lead { font-size: 1.12rem; color: var(--suave); margin: 0 0 22px; }
   .botao { display: inline-block; background: var(--botao); color: #fff; text-decoration: none; font-weight: 700; font-size: 1.15rem; padding: 15px 30px; border-radius: 12px; }
   .botao:hover, .botao:focus-visible { background: var(--botao-hover); }
-  .info { margin: 12px 0 0; color: var(--suave); font-size: .95rem; }
+  .info { margin: 10px 0 0; color: var(--suave); font-size: .93rem; }
   .info a { color: inherit; }
-  h2 { font: 700 1.35rem/1.3 Georgia, "Times New Roman", serif; margin: 38px 0 12px; }
-  ol, ul { padding-left: 1.3em; margin: 0; }
-  li { margin: 6px 0; }
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--linha); box-shadow: 0 18px 40px #17273326; }
+  figcaption { color: var(--suave); font-size: .88rem; margin-top: 8px; text-align: center; }
+  h2 { font: 700 1.7rem/1.25 Georgia, "Times New Roman", serif; margin: 56px 0 8px; }
+  .intro { color: var(--suave); margin: 0 0 22px; max-width: 720px; }
+  .grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+  .cartao { background: var(--cartao); border: 1px solid var(--linha); border-radius: 14px; padding: 20px 20px 18px; }
+  .cartao .simbolo { width: 40px; height: 40px; border-radius: 10px; background: var(--icone); display: grid; place-items: center; font-size: 1.25rem; margin-bottom: 10px; }
+  .cartao h3 { margin: 0 0 6px; font-size: 1.07rem; }
+  .cartao p { margin: 0; color: var(--suave); font-size: .97rem; }
+  .faixa { display: grid; grid-template-columns: 1fr 1.1fr; gap: 30px; align-items: center; }
+  .numeros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+  .numeros div { background: var(--cartao); border: 1px solid var(--linha); border-radius: 12px; padding: 12px; text-align: center; font-size: .9rem; color: var(--suave); }
+  .numeros strong { display: block; color: var(--texto); font-size: 1.02rem; }
+  ul.lista { padding-left: 1.2em; margin: 0; }
+  ul.lista li { margin: 6px 0; }
+  ol { padding-left: 1.3em; margin: 0; }
+  ol li { margin: 6px 0; }
   .aviso { background: var(--cartao); border-left: 4px solid var(--destaque); border-radius: 8px; padding: 14px 16px; margin: 14px 0 0; }
   .aviso strong { display: block; margin-bottom: 4px; }
+  .versao { background: var(--cartao); border: 1px solid var(--linha); border-radius: 14px; padding: 18px 20px; margin-top: 12px; }
+  .versao h3 { margin: 0 0 6px; font-size: 1.05rem; }
+  .versao ul { margin: 0; padding-left: 1.2em; color: var(--suave); }
+  .final { text-align: center; background: var(--cartao); border: 1px solid var(--linha); border-radius: 16px; padding: 30px 20px; margin-top: 56px; }
+  .final h2 { margin-top: 0; }
   footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--linha); color: var(--suave); font-size: .9rem; }
   footer a { color: inherit; }
-  @media (max-width: 520px) { h1 { font-size: 1.7rem; } header img { width: 60px; height: 60px; } .botao { width: 100%; } }
+  @media (max-width: 800px) {
+    .hero, .faixa { grid-template-columns: 1fr; }
+    h1 { font-size: 2rem; }
+    .botao { display: block; text-align: center; }
+    .numeros { grid-template-columns: repeat(2, 1fr); }
+  }
 </style>
 </head>
 <body>
 <main>
-  <header>
-    <img src="icone.png" alt="">
+  <div class="topo"><img src="icone.png" alt=""><span>Lume Reader</span></div>
+
+  <section class="hero">
     <div>
-      <h1>Lume Reader</h1>
-      <p class="sub">Leitor de livros para Windows. Grátis.</p>
+      <h1>Muito mais que um leitor de EPUB.</h1>
+      <p class="lead">Leia EPUB, PDF e quadrinhos num só lugar. Entenda cada palavra sem sair da página, guarde o que importa e acompanhe quanto tempo você lê. Grátis, para Windows.</p>
+      <a class="botao baixar" href="https://github.com/matheusjafras/lume-reader/releases/latest">Baixar para Windows</a>
+      <p class="info" id="info">Windows 10 ou 11 (64 bits) · cerca de 120 MB</p>
+      <p class="info">Prefere não instalar? <a class="portatil" href="https://github.com/matheusjafras/lume-reader/releases/latest">Versão portátil</a>: é só abrir.</p>
     </div>
-  </header>
-
-  <p>Uma biblioteca que se organiza sozinha, dicionário de português que funciona sem internet (com a origem das palavras), destaques, anotações, leitura em voz alta e milhares de livros gratuitos e legais para baixar.</p>
-
-  <section class="baixar" aria-label="Download">
-    <a id="baixar" class="botao" href="https://github.com/matheusjafras/lume-reader/releases/latest">Baixar para Windows</a>
-    <p class="info" id="info">Windows 10 ou 11 (64 bits) · cerca de 120 MB</p>
-    <p class="info">Prefere não instalar? <a id="portatil" href="https://github.com/matheusjafras/lume-reader/releases/latest">Versão portátil</a>: é só abrir.</p>
+    <figure>
+      <img src="img/leitura-dicionario.jpg" width="1264" height="689" alt="Lume Reader aberto em Dom Casmurro, com um trecho destacado em amarelo e o dicionário mostrando o significado e a origem da palavra bairro">
+      <figcaption>Dom Casmurro, com um destaque e o dicionário aberto na palavra "bairro".</figcaption>
+    </figure>
   </section>
+
+  <h2>O que faz o Lume ser diferente</h2>
+  <p class="intro">Ler é mais do que passar páginas. O Lume junta no mesmo programa o que normalmente fica espalhado em vários: o livro, o dicionário, as anotações e o seu histórico de leitura.</p>
+  <div class="grade">
+    <article class="cartao"><div class="simbolo" aria-hidden="true">📖</div><h3>Dicionário que funciona sem internet</h3><p>Clique numa palavra e veja o significado e a origem dela, ali mesmo. Funciona sem internet, mostra a frase do livro e guarda as palavras novas no seu vocabulário.</p></article>
+    <article class="cartao"><div class="simbolo" aria-hidden="true">📄</div><h3>PDF completo, não só EPUB</h3><p>No PDF você também destaca em cores, escreve notas, consulta o dicionário e copia trechos. E ainda abre quadrinhos (CBZ e CBR).</p></article>
+    <article class="cartao"><div class="simbolo" aria-hidden="true">🖍️</div><h3>Destaques que não se perdem</h3><p>Seis cores, notas e marcadores. Tudo fica salvo e reunido em Anotações, e pode ser exportado em texto (Markdown) ou num backup completo.</p></article>
+    <article class="cartao"><div class="simbolo" aria-hidden="true">⏱️</div><h3>Estatísticas do seu tempo de leitura</h3><p>Veja quanto tempo você leu no total e em cada livro, quantos dias leu, a sequência de dias seguidos e quantos livros terminou.</p></article>
+    <article class="cartao"><div class="simbolo" aria-hidden="true">📚</div><h3>Milhares de livros grátis e legais</h3><p>Mais de 78 mil obras do Project Gutenberg, além de Wikisource, Standard Ebooks e Open Library. O livro baixa direto para a sua biblioteca.</p></article>
+    <article class="cartao"><div class="simbolo" aria-hidden="true">🔊</div><h3>Ouça o livro</h3><p>Leitura em voz alta frase por frase, com a frase atual destacada no texto. Dá para escolher a voz e a velocidade.</p></article>
+    <article class="cartao"><div class="simbolo" aria-hidden="true">🎨</div><h3>Do seu jeito</h3><p>Sete temas (inclusive sépia e noite), várias fontes, tamanho, espaçamento e margens. Página por página ou rolagem contínua, uma ou duas colunas, e tela cheia só com o livro.</p></article>
+    <article class="cartao"><div class="simbolo" aria-hidden="true">🗂️</div><h3>Biblioteca que se organiza sozinha</h3><p>O Lume encontra os livros que você já tem no computador e pode vigiar uma pasta para trazer os livros novos sozinho. Tem coleções, favoritos e "Continue lendo".</p></article>
+    <article class="cartao"><div class="simbolo" aria-hidden="true">🔒</div><h3>Seus livros são só seus</h3><p>Tudo fica no seu computador. Não tem conta, cadastro nem coleta de dados. E o livro abre exatamente na página onde você parou.</p></article>
+  </div>
+
+  <h2>Acompanhe a sua leitura</h2>
+  <div class="faixa">
+    <div>
+      <p class="intro">Na tela Estatísticas, o Lume conta o tempo enquanto você lê e mostra a sua evolução:</p>
+      <div class="numeros">
+        <div><strong>Tempo de leitura</strong>total</div>
+        <div><strong>Tempo por livro</strong>em cada história</div>
+        <div><strong>Dias com leitura</strong>no total</div>
+        <div><strong>Sequência atual</strong>de dias seguidos</div>
+        <div><strong>Maior sequência</strong>o seu recorde</div>
+        <div><strong>Livros concluídos</strong>e ideias guardadas</div>
+      </div>
+    </div>
+    <figure>
+      <img src="img/biblioteca.jpg" width="1264" height="689" loading="lazy" alt="Biblioteca do Lume Reader com Dom Casmurro, Os Lusíadas, O Cortiço e Iracema, e o menu com Início, Biblioteca, Favoritos, Anotações, Estatísticas, Dicionário e Catálogos online">
+      <figcaption>A biblioteca, com clássicos baixados pelo catálogo do próprio Lume.</figcaption>
+    </figure>
+  </div>
+
+  <h2>Sempre evoluindo</h2>
+  <p class="intro">O Lume recebe melhorias com frequência, a partir do que os leitores pedem. Cada versão nova aparece nesta página, e o botão de download sempre entrega a mais recente. Para atualizar, é só baixar e instalar por cima: sua biblioteca, seus destaques e a página onde você parou continuam lá.</p>
+  <div class="versao">
+    <h3>Versão 0.8.3: PDF completo</h3>
+    <ul>
+      <li>Destaque em cores no PDF, salvo e pintado atrás das letras.</li>
+      <li>Dicionário, notas e copiar dentro do PDF, como no EPUB.</li>
+    </ul>
+  </div>
+  <div class="versao">
+    <h3>Versão 0.8.2: leitura sem interrupções</h3>
+    <ul>
+      <li>O livro abre exatamente na página onde você parou.</li>
+      <li>Tela cheia só com o livro; as barras aparecem quando o mouse encosta na borda.</li>
+      <li>Clicar no livro fecha a barra de seleção e o dicionário.</li>
+    </ul>
+  </div>
+  <p class="info"><a href="https://github.com/matheusjafras/lume-reader/releases">Ver todas as versões</a></p>
 
   <h2>Como instalar</h2>
   <ol>
@@ -68,27 +146,19 @@
     Ele aparece em programas novos que ainda não têm assinatura digital (um certificado pago). Não é vírus. O aviso some quando o programa fica mais conhecido ou passa a ter assinatura.
   </div>
 
-  <h2>O que ele faz</h2>
-  <ul>
-    <li>Lê <strong>EPUB, PDF e quadrinhos (CBZ e CBR)</strong>.</li>
-    <li>Encontra os livros que você já tem no computador e organiza a biblioteca.</li>
-    <li><strong>Dicionário de português sem internet</strong>: clique numa palavra para ver o significado e a origem.</li>
-    <li>Destaques em cores, notas e marcadores.</li>
-    <li>Leitura em voz alta, frase por frase.</li>
-    <li>Temas (branco, sépia, noite e outros), página por página ou rolagem contínua, e tela cheia só com o livro.</li>
-    <li>Catálogos de livros gratuitos e legais: Project Gutenberg, Wikisource, Standard Ebooks e Open Library.</li>
-    <li>Traz o progresso, os favoritos e os destaques de quem usava o Aquile Reader.</li>
-  </ul>
-
   <h2>Seus dados</h2>
-  <ul>
+  <ul class="lista">
     <li>Tudo fica no seu computador. Não tem conta, cadastro nem coleta de dados.</li>
     <li>A internet só é usada quando você busca ou baixa livros nos catálogos ou consulta o dicionário online.</li>
-    <li>Livros com DRM (protegidos contra cópia por algumas lojas) não abrem em nenhum leitor além do da loja, e no Lume também não.</li>
+    <li>Vem do Aquile Reader? O Lume traz o progresso, os favoritos e os destaques.</li>
+    <li>Livros com DRM (protegidos contra cópia por algumas lojas) não abrem em nenhum leitor além do da loja, e no Lume também não. PDFs digitalizados abrem e aceitam destaques, mas não têm texto para copiar ou consultar no dicionário.</li>
   </ul>
 
-  <h2>Atualizar</h2>
-  <p>Baixe de novo por esta página e instale por cima. Sua biblioteca, seus destaques e a página onde você parou continuam lá.</p>
+  <section class="final">
+    <h2>Comece a ler agora</h2>
+    <a class="botao baixar" href="https://github.com/matheusjafras/lume-reader/releases/latest">Baixar para Windows</a>
+    <p class="info">Grátis · Windows 10 ou 11 (64 bits)</p>
+  </section>
 
   <footer>
     <p>O dicionário vem do Wikcionário (licença CC BY-SA 4.0) e o catálogo de clássicos vem do Project Gutenberg. <a href="https://github.com/matheusjafras/lume-reader/blob/main/LICENCAS-DE-TERCEIROS.txt">Licenças de terceiros</a> · <a href="https://github.com/matheusjafras/lume-reader/releases">Todas as versões</a></p>
@@ -101,13 +171,13 @@
     .then(versao => {
       const arquivos = versao.assets || [];
       const instalador = arquivos.find(a => /Setup.*\.exe$/i.test(a.name));
-      const portatil = arquivos.find(a => /Portatil.*\.exe$|Portatil\.exe$/i.test(a.name));
+      const portatil = arquivos.find(a => /Portatil.*\.exe$/i.test(a.name));
       if (instalador) {
-        document.getElementById('baixar').href = instalador.browser_download_url;
+        document.querySelectorAll('a.baixar').forEach(a => { a.href = instalador.browser_download_url; });
         const mb = Math.round(instalador.size / 1048576);
         document.getElementById('info').textContent = `Versão ${String(versao.tag_name).replace(/^v/, '')} · Windows 10 ou 11 (64 bits) · ${mb} MB`;
       }
-      if (portatil) document.getElementById('portatil').href = portatil.browser_download_url;
+      if (portatil) document.querySelectorAll('a.portatil').forEach(a => { a.href = portatil.browser_download_url; });
     })
     .catch(() => {});
 </script>

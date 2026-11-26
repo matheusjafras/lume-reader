@@ -29,10 +29,11 @@ você parou continuam lá.
 
 ## O que ele faz
 
-- Lê EPUB, PDF e quadrinhos (CBZ e CBR).
+- Lê EPUB, PDF e quadrinhos (CBZ e CBR). No PDF também dá para destacar, anotar, copiar e usar o dicionário.
 - Encontra os livros que você já tem no computador e organiza a biblioteca.
 - Dicionário de português sem internet: clique numa palavra para ver o significado e a origem.
-- Destaques em cores, notas e marcadores.
+- Destaques em cores, notas e marcadores, que ficam salvos e podem ser exportados.
+- Estatísticas: tempo de leitura total e por livro, dias com leitura, sequência de dias seguidos e livros concluídos.
 - Leitura em voz alta, frase por frase.
 - Temas, página por página ou rolagem contínua, e tela cheia só com o livro.
 - Catálogos de livros gratuitos e legais: Project Gutenberg, Wikisource, Standard Ebooks e Open Library.
