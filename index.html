@@ -42,6 +42,11 @@
   .cartao .simbolo { width: 40px; height: 40px; border-radius: 10px; background: var(--icone); display: grid; place-items: center; font-size: 1.25rem; margin-bottom: 10px; }
   .cartao h3 { margin: 0 0 6px; font-size: 1.07rem; }
   .cartao p { margin: 0; color: var(--suave); font-size: .97rem; }
+  .galeria { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+  .galeria figure img { box-shadow: 0 10px 26px #17273320; }
+  .celulares { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; }
+  .celulares figure img { border-radius: 22px; border: 6px solid #1d252c; box-shadow: 0 10px 26px #17273326; }
+  .subtitulo { font: 700 1.15rem Georgia, "Times New Roman", serif; margin: 26px 0 12px; }
   .faixa { display: grid; grid-template-columns: 1fr 1.1fr; gap: 30px; align-items: center; }
   .numeros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
   .numeros div { background: var(--cartao); border: 1px solid var(--linha); border-radius: 12px; padding: 12px; text-align: center; font-size: .9rem; color: var(--suave); }
@@ -99,6 +104,28 @@
     <article class="cartao"><div class="simbolo" aria-hidden="true">🎨</div><h3>Do seu jeito</h3><p>Sete temas (inclusive sépia e noite), várias fontes, tamanho, espaçamento e margens. Página por página ou rolagem contínua, uma ou duas colunas, e tela cheia só com o livro.</p></article>
     <article class="cartao"><div class="simbolo" aria-hidden="true">🗂️</div><h3>Biblioteca que se organiza sozinha</h3><p>O Lume encontra os livros que você já tem no computador e pode vigiar uma pasta para trazer os livros novos sozinho. Tem coleções, favoritos e "Continue lendo".</p></article>
     <article class="cartao"><div class="simbolo" aria-hidden="true">🔒</div><h3>Seus livros são só seus</h3><p>Tudo fica no seu computador. Não tem conta, cadastro nem coleta de dados. E o livro abre exatamente na página onde você parou.</p></article>
+  </div>
+
+  <h2>Veja o Lume por dentro</h2>
+  <p class="intro">Telas reais do programa, com clássicos de domínio público baixados pelo próprio Lume.</p>
+  <h3 class="subtitulo">No computador (Windows)</h3>
+  <div class="galeria">
+      <figure><a href="img/pc-voz.jpg"><img src="img/pc-voz.jpg" loading="lazy" alt="Leitura em voz alta com a frase atual destacada no texto"></a><figcaption>Leitura em voz alta, frase por frase.</figcaption></figure>
+      <figure><a href="img/pc-leitura-noite.jpg"><img src="img/pc-leitura-noite.jpg" loading="lazy" alt="Tema Noite, com fundo preto e o destaque em amarelo"></a><figcaption>Tema Noite para ler no escuro.</figcaption></figure>
+      <figure><a href="img/pc-anotacoes.jpg"><img src="img/pc-anotacoes.jpg" loading="lazy" alt="Painel de anotações do livro com o destaque salvo"></a><figcaption>Seus destaques e notas, à mão.</figcaption></figure>
+      <figure><a href="img/pc-catalogo.jpg"><img src="img/pc-catalogo.jpg" loading="lazy" alt="Catálogo online mostrando obras de Machado de Assis no Project Gutenberg"></a><figcaption>Catálogos com milhares de livros grátis.</figcaption></figure>
+      <figure><a href="img/pc-inicio.jpg"><img src="img/pc-inicio.jpg" loading="lazy" alt="Tela Início com Continue lendo e as sequências de leitura"></a><figcaption>Início: continue de onde parou.</figcaption></figure>
+      <figure><a href="img/biblioteca.jpg"><img src="img/biblioteca.jpg" loading="lazy" alt="Biblioteca com Dom Casmurro, Os Lusíadas, O Cortiço e Iracema"></a><figcaption>A biblioteca organizada.</figcaption></figure>
+  </div>
+  <h3 class="subtitulo">No celular (Android)</h3>
+  <div class="celulares">
+      <figure><a href="img/cel-inicio.jpg"><img src="img/cel-inicio.jpg" loading="lazy" alt="Início no celular com o livro em andamento e a meta diária"></a><figcaption>Início e meta diária</figcaption></figure>
+      <figure><a href="img/cel-biblioteca.jpg"><img src="img/cel-biblioteca.jpg" loading="lazy" alt="Biblioteca no celular em grade de capas"></a><figcaption>Biblioteca</figcaption></figure>
+      <figure><a href="img/cel-selecao.jpg"><img src="img/cel-selecao.jpg" loading="lazy" alt="Trecho selecionado com a barra de cores e ações"></a><figcaption>Selecionar e destacar</figcaption></figure>
+      <figure><a href="img/cel-dicionario.jpg"><img src="img/cel-dicionario.jpg" loading="lazy" alt="Dicionário aberto na palavra bairro, com origem e significado"></a><figcaption>Dicionário na palavra</figcaption></figure>
+      <figure><a href="img/cel-barras.jpg"><img src="img/cel-barras.jpg" loading="lazy" alt="Página com o destaque amarelo e as barras do leitor"></a><figcaption>Leitura com destaques</figcaption></figure>
+      <figure><a href="img/cel-aparencia.jpg"><img src="img/cel-aparencia.jpg" loading="lazy" alt="Ajustes de aparência: temas, fonte, virada de página e margens"></a><figcaption>Aparência do seu jeito</figcaption></figure>
+      <figure><a href="img/cel-notas.jpg"><img src="img/cel-notas.jpg" loading="lazy" alt="Aba Notas com o destaque salvo de Dom Casmurro"></a><figcaption>Todas as suas notas</figcaption></figure>
   </div>
 
   <h2>Acompanhe a sua leitura</h2>
