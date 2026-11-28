@@ -64,7 +64,7 @@
   .vitrine { position: relative; }
   .vitrine .tela { border-radius: 14px; border: 1px solid #ffffff1f; box-shadow: var(--sombra); transform: perspective(1400px) rotateY(-7deg) rotateX(2deg); transition: transform .6s ease; }
   .vitrine:hover .tela { transform: perspective(1400px) rotateY(-2deg) rotateX(0); }
-  .vitrine .celular { position: absolute; width: 30%; right: -4%; bottom: -12%; border-radius: 24px; border: 6px solid #05090c; box-shadow: var(--sombra); animation: flutua 6s ease-in-out infinite; }
+  .vitrine .celular { position: absolute; width: 21%; right: -3%; bottom: -14%; border-radius: 24px; border: 6px solid #05090c; box-shadow: var(--sombra); animation: flutua 6s ease-in-out infinite; }
   @keyframes flutua { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
   .selos { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
   .selos span { font-size: .85rem; color: var(--suave); background: #ffffff0a; border: 1px solid #ffffff14; padding: 6px 12px; border-radius: 999px; }
@@ -343,6 +343,8 @@
   // Aparecer ao rolar.
   const surgir = new IntersectionObserver(itens => itens.forEach(i => { if (i.isIntersecting) { i.target.classList.add('visivel'); surgir.unobserve(i.target); } }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
   document.querySelectorAll('.surge').forEach(el => surgir.observe(el));
+  // Garantia: nada fica invisível se o navegador não avisar a rolagem.
+  setTimeout(() => document.querySelectorAll('.surge:not(.visivel)').forEach(el => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('visivel'); }), 2500);
   // Abas da galeria.
   const abas = [...document.querySelectorAll('.abas [role=tab]')];
   abas.forEach(aba => aba.addEventListener('click', () => {
