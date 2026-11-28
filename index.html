@@ -28,6 +28,8 @@
   .lead { font-size: 1.12rem; color: var(--suave); margin: 0 0 22px; }
   .botao { display: inline-block; background: var(--botao); color: #fff; text-decoration: none; font-weight: 700; font-size: 1.15rem; padding: 15px 30px; border-radius: 12px; }
   .botao:hover, .botao:focus-visible { background: var(--botao-hover); }
+  .botao.secundario { background: transparent; color: var(--botao); border: 2px solid var(--botao); margin-top: 18px; padding: 12px 26px; }
+  .botao.secundario:hover, .botao.secundario:focus-visible { background: var(--botao); color: #fff; }
   .info { margin: 10px 0 0; color: var(--suave); font-size: .93rem; }
   .info a { color: inherit; }
   figure { margin: 0; }
@@ -72,10 +74,12 @@
   <section class="hero">
     <div>
       <h1>Muito mais que um leitor de EPUB.</h1>
-      <p class="lead">Leia EPUB, PDF e quadrinhos num só lugar. Entenda cada palavra sem sair da página, guarde o que importa e acompanhe quanto tempo você lê. Grátis, para Windows.</p>
+      <p class="lead">Leia EPUB, PDF e quadrinhos num só lugar. Entenda cada palavra sem sair da página, guarde o que importa e acompanhe quanto tempo você lê. Grátis, para Windows e Android.</p>
       <a class="botao baixar" href="https://github.com/matheusjafras/lume-reader/releases/latest">Baixar para Windows</a>
       <p class="info" id="info">Windows 10 ou 11 (64 bits) · cerca de 120 MB</p>
       <p class="info">Prefere não instalar? <a class="portatil" href="https://github.com/matheusjafras/lume-reader/releases/latest">Versão portátil</a>: é só abrir.</p>
+      <a class="botao secundario android" href="https://github.com/matheusjafras/lume-reader/releases/latest">Baixar para Android</a>
+      <p class="info" id="info-android">Android 7.0 ou mais novo · cerca de 17 MB · <a href="#android">como instalar</a></p>
     </div>
     <figure>
       <img src="img/leitura-dicionario.jpg" width="1264" height="689" alt="Lume Reader aberto em Dom Casmurro, com um trecho destacado em amarelo e o dicionário mostrando o significado e a origem da palavra bairro">
@@ -119,20 +123,21 @@
   <h2>Sempre evoluindo</h2>
   <p class="intro">O Lume recebe melhorias com frequência, a partir do que os leitores pedem. Cada versão nova aparece nesta página, e o botão de download sempre entrega a mais recente. Para atualizar, é só baixar e instalar por cima: sua biblioteca, seus destaques e a página onde você parou continuam lá.</p>
   <div class="versao">
+    <h3>Versão 0.8.4: app para Android</h3>
+    <ul>
+      <li>O app para celular Android, com a mesma biblioteca, dicionário e destaques.</li>
+      <li>No celular, a tela fica acesa enquanto você lê.</li>
+      <li>Girar o celular, destacar ou marcar a página não tira você do lugar.</li>
+    </ul>
+  </div>
+  <div class="versao">
     <h3>Versão 0.8.3: PDF completo</h3>
     <ul>
       <li>Destaque em cores no PDF, salvo e pintado atrás das letras.</li>
       <li>Dicionário, notas e copiar dentro do PDF, como no EPUB.</li>
     </ul>
   </div>
-  <div class="versao">
-    <h3>Versão 0.8.2: leitura sem interrupções</h3>
-    <ul>
-      <li>O livro abre exatamente na página onde você parou.</li>
-      <li>Tela cheia só com o livro; as barras aparecem quando o mouse encosta na borda.</li>
-      <li>Clicar no livro fecha a barra de seleção e o dicionário.</li>
-    </ul>
-  </div>
+
   <p class="info"><a href="https://github.com/matheusjafras/lume-reader/releases">Ver todas as versões</a></p>
 
   <h2>Como instalar</h2>
@@ -146,6 +151,17 @@
     Ele aparece em programas novos que ainda não têm assinatura digital (um certificado pago). Não é vírus. O aviso some quando o programa fica mais conhecido ou passa a ter assinatura.
   </div>
 
+  <h2 id="android">Instalar no Android</h2>
+  <ol>
+    <li>No celular, toque em <strong>Baixar para Android</strong> e abra o arquivo baixado (<code>Lume-Reader-…-Android.apk</code>).</li>
+    <li>Se o Android pedir, permita <strong>instalar apps desta fonte</strong> (ele abre a configuração; ative e volte).</li>
+    <li>Toque em <strong>Instalar</strong>. Se o Play Protect avisar, toque em <strong>Mais detalhes</strong> e depois em <strong>Instalar mesmo assim</strong>.</li>
+  </ol>
+  <div class="aviso">
+    <strong>Por que o Android avisa?</strong>
+    O Lume ainda não está na Play Store, então o celular pede confirmação para instalar um app baixado da internet. Para atualizar, baixe a versão nova e instale por cima: a biblioteca continua lá.
+  </div>
+
   <h2>Seus dados</h2>
   <ul class="lista">
     <li>Tudo fica no seu computador. Não tem conta, cadastro nem coleta de dados.</li>
@@ -157,7 +173,7 @@
   <section class="final">
     <h2>Comece a ler agora</h2>
     <a class="botao baixar" href="https://github.com/matheusjafras/lume-reader/releases/latest">Baixar para Windows</a>
-    <p class="info">Grátis · Windows 10 ou 11 (64 bits)</p>
+    <p class="info">Grátis · Windows 10 ou 11 e Android 7.0 ou mais novo</p>
   </section>
 
   <footer>
@@ -178,6 +194,11 @@
         document.getElementById('info').textContent = `Versão ${String(versao.tag_name).replace(/^v/, '')} · Windows 10 ou 11 (64 bits) · ${mb} MB`;
       }
       if (portatil) document.querySelectorAll('a.portatil').forEach(a => { a.href = portatil.browser_download_url; });
+      const apk = arquivos.find(a => /Android.*\.apk$/i.test(a.name));
+      if (apk) {
+        document.querySelectorAll('a.android').forEach(a => { a.href = apk.browser_download_url; });
+        document.getElementById('info-android').firstChild.textContent = `Android 7.0 ou mais novo · ${Math.round(apk.size / 1048576)} MB · `;
+      }
     })
     .catch(() => {});
 </script>
